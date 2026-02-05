@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 120 10% 4%;
+    --foreground: 120 100% 50%;
+
+    --card: 120 15% 6%;
+    --card-foreground: 120 100% 50%;
+
+    --popover: 120 15% 8%;
+    --popover-foreground: 120 100% 50%;
+
+    --primary: 120 100% 50%;
+    --primary-foreground: 120 10% 4%;
+
+    --secondary: 120 20% 12%;
+    --secondary-foreground: 120 80% 70%;
+
+    --muted: 120 10% 15%;
+    --muted-foreground: 120 30% 50%;
+
+    --accent: 120 100% 50%;
+    --accent-foreground: 120 10% 4%;
+
+    --destructive: 0 100% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 100% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    --info: 213 100% 58%;
+    --info-foreground: 0 0% 100%;
+
+    --success: 120 100% 50%;
+    --success-foreground: 120 10% 4%;
+
+    --border: 120 50% 20%;
+    --input: 120 20% 15%;
+    --ring: 120 100% 50%;
+
+    --radius: 0.5rem;
+
+    --glow-primary: 0 0 20px hsl(120 100% 50% / 0.5);
+    --glow-strong: 0 0 40px hsl(120 100% 50% / 0.7);
+    --glow-destructive: 0 0 20px hsl(0 100% 58% / 0.5);
+    --glow-warning: 0 0 20px hsl(38 100% 50% / 0.5);
+    --glow-info: 0 0 20px hsl(213 100% 58% / 0.5);
+
+    --sidebar-background: 120 10% 4%;
+    --sidebar-foreground: 120 100% 50%;
+    --sidebar-primary: 120 100% 50%;
+    --sidebar-primary-foreground: 120 10% 4%;
+    --sidebar-accent: 120 20% 12%;
+    --sidebar-accent-foreground: 120 100% 50%;
+    --sidebar-border: 120 50% 20%;
+    --sidebar-ring: 120 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card/40 backdrop-blur-xl border border-primary/30 rounded-lg;
+    box-shadow: var(--glow-primary), inset 0 1px 0 hsl(120 100% 50% / 0.1);
+  }
+
+  .glass-panel-strong {
+    @apply bg-card/60 backdrop-blur-xl border border-primary/50 rounded-lg;
+    box-shadow: var(--glow-strong);
+  }
+
+  .cyber-button {
+    @apply relative overflow-hidden bg-primary/10 border border-primary text-primary px-6 py-3 font-semibold uppercase tracking-wider;
+    @apply hover:bg-primary hover:text-primary-foreground transition-all duration-300;
+    @apply before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-primary/20 before:to-transparent;
+    @apply before:translate-x-[-200%] hover:before:translate-x-[200%] before:transition-transform before:duration-700;
+    box-shadow: var(--glow-primary);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .cyber-button-destructive {
+    @apply relative overflow-hidden bg-destructive/10 border border-destructive text-destructive px-6 py-3 font-semibold uppercase tracking-wider;
+    @apply hover:bg-destructive hover:text-destructive-foreground transition-all duration-300;
+    box-shadow: var(--glow-destructive);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .cyber-input {
+    @apply bg-background/50 border border-primary/30 text-foreground px-4 py-3 font-mono;
+    @apply focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none;
+    @apply placeholder:text-muted-foreground/50;
+  }
+
+  .terminal-text {
+    @apply font-mono text-primary;
+    text-shadow: 0 0 10px hsl(120 100% 50% / 0.5);
+  }
+
+  .scan-line {
+    @apply pointer-events-none fixed inset-0 z-50;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(120 100% 50% / 0.03) 2px,
+      hsl(120 100% 50% / 0.03) 4px
+    );
+  }
+
+  .matrix-bg {
+    background-image: 
+      radial-gradient(ellipse at center, hsl(120 100% 50% / 0.05) 0%, transparent 70%),
+      linear-gradient(180deg, transparent 0%, hsl(120 10% 4%) 100%);
+  }
+
+  .code-rain {
+    @apply fixed inset-0 pointer-events-none overflow-hidden opacity-10;
+  }
+
+  .node-pulse {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .node-active {
+    animation: pulse-glow 1s ease-in-out infinite;
+  }
+
+  .typing-cursor {
+    animation: blink 1s step-end infinite;
+  }
+
+  .glitch-text {
+    animation: glitch 2s infinite;
+  }
+
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px hsl(120 100% 50% / 0.5), 0 0 10px hsl(120 100% 50% / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px hsl(120 100% 50% / 0.8), 0 0 40px hsl(120 100% 50% / 0.5);
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scrollbar-cyber::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-cyber::-webkit-scrollbar-track {
+  background: hsl(120 10% 8%);
+}
+
+.scrollbar-cyber::-webkit-scrollbar-thumb {
+  background: hsl(120 100% 50% / 0.3);
+  border-radius: 4px;
+}
+
+.scrollbar-cyber::-webkit-scrollbar-thumb:hover {
+  background: hsl(120 100% 50% / 0.5);
+}
